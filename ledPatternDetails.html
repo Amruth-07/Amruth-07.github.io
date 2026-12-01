@@ -1,65 +1,37 @@
-<h3>Generating LED Patterns Using Arduino</h3>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffaf6">
+  <title>Generating LED Patterns Using Arduino | Amrut Hanamapure</title>
+  <meta name="description" content="Details of the Arduino LED pattern generation project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#detail-main">Skip to project details</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html#home" aria-label="Amrut Hanamapure home"><span class="brand-mark">AH</span><span>AMRUT<span class="brand-dot">.</span></span></a>
+      <nav class="main-nav" aria-label="Project navigation"><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects" class="active">Projects</a><a href="index.html#contact">Contact</a></nav>
+      <div class="nav-actions"><a class="nav-resume" href="Amrut.GET.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-pdf"></i><span>Resume</span></a><button id="themeBtn" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme"><i class="fa-regular fa-moon"></i></button></div>
+    </div>
+  </header>
+  <main id="detail-main" class="detail-page">
+    <div class="detail-topbar"><a class="detail-back" href="index.html#projects"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to all projects</a><span class="eyebrow">MICROCONTROLLERS · DIGITAL I/O</span></div>
 
-<p>
-This project demonstrates different lighting patterns using multiple LEDs
-controlled by an Arduino microcontroller. The LEDs are arranged on a dotted
-PCB board and programmed to glow in various sequences to create visual
-patterns and effects.
-</p>
+    <section class="detail-hero"><div><p class="eyebrow">DIGITAL OUTPUT · LED SEQUENCING</p><h1>Generating LED Patterns <span>Using Arduino</span></h1><p>This project demonstrates different lighting patterns using multiple LEDs controlled by an Arduino microcontroller. The LEDs are arranged on a dotted PCB board and programmed to glow in sequences such as running lights, blinking groups, wave patterns and alternate flashing.</p><div class="skill-tags"><span>Arduino Uno</span><span>Embedded C / C++</span><span>Digital I/O</span><span>LEDs</span><span>Timing</span><span>Prototyping</span></div></div><div class="detail-photo"><img src="LED.jpg" alt="Arduino LED pattern generation project" loading="lazy" decoding="async"></div></section>
+    <section class="detail-section"><h2>Working principle</h2><p>Each LED is connected to a digital output pin. The program controls the order and duration of HIGH and LOW output states to generate visible animations.</p><div class="detail-grid"><div class="detail-tile"><strong><i class="fa-solid fa-arrow-right"></i> Running lights</strong><span>Left-to-right and right-to-left LED sequences.</span></div><div class="detail-tile"><strong><i class="fa-solid fa-arrows-left-right"></i> Alternating</strong><span>Alternate LED groups and pair blinking.</span></div><div class="detail-tile"><strong><i class="fa-solid fa-wave-square"></i> Wave / bounce</strong><span>Fill, clear, bounce and wave-like patterns.</span></div><div class="detail-tile"><strong><i class="fa-solid fa-shuffle"></i> Random</strong><span>Random LED blinking and a centre-out sequence.</span></div></div></section>
+    <section class="detail-section"><h2>Main components and source</h2><ul><li>Arduino Uno</li><li>10 LEDs connected to digital pins 2 through 11 in the supplied sketch</li><li>220 Ω current-limiting resistors</li><li>Dotted PCB / general-purpose board</li><li>Connecting wires and USB power</li></ul><p>The repository includes the LED pattern sketch with ten pattern functions and a shared clear-all helper.</p><div class="detail-actions"><a class="button button-primary" href="LED_Pattern.txt" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"></i> View source code</a><a class="button button-secondary" href="LED_Pattern.txt" download><i class="fa-solid fa-download"></i> Download sketch</a></div></section>
 
-<p>
-By controlling the timing and order in which each LED turns ON and OFF,
-different animations such as running lights, blinking groups, wave patterns
-and alternate flashing are produced.
-</p>
-
-<h4>Working Principle</h4>
-<ul>
-  <li>Each LED is connected to a digital output pin of the Arduino</li>
-  <li>Arduino sends HIGH and LOW signals to control each LED</li>
-  <li>Delays are used to create visible movement effects</li>
-  <li>Different loop sequences generate different light patterns</li>
-</ul>
-
-<h4>Main Components Used</h4>
-<ul>
-  <li>Arduino Uno</li>
-  <li>Multiple LEDs</li>
-  <li>220Ω current limiting resistors</li>
-  <li>Dotted PCB (general purpose board)</li>
-  <li>Connecting wires</li>
-  <li>USB power supply</li>
-</ul>
-
-<h4>Lighting Patterns Implemented</h4>
-<ul>
-  <li>Left to right running light</li>
-  <li>Right to left running light</li>
-  <li>Alternate LED blinking</li>
-  <li>All LEDs ON and OFF blinking</li>
-  <li>Wave / chase effect</li>
-</ul>
-
-<h4>Features</h4>
-<ul>
-  <li>Simple and low-cost design</li>
-  <li>Easy to modify and expand</li>
-  <li>Useful for learning digital output control</li>
-  <li>Can be adapted for decorative lighting</li>
-</ul>
-
-<h4>Applications</h4>
-<ul>
-  <li>LED decoration and display boards</li>
-  <li>Basic robotics and signalling</li>
-  <li>Learning Arduino programming</li>
-  <li>Light show and pattern experiments</li>
-</ul>
-
-<h4>Future Improvements</h4>
-<ul>
-  <li>Add push buttons to change patterns</li>
-  <li>Use PWM for brightness control</li>
-  <li>Create music-synchronised patterns</li>
-  <li>Design a custom PCB for compact size</li>
-</ul>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="index.html#home"><span class="brand-mark">AH</span><span>AMRUT<span class="brand-dot">.</span></span></a><p>Designed and developed by Amrut Hanamapure.</p><a href="#top" class="back-top">Back to top <i class="fa-solid fa-arrow-up"></i></a></div><small>© <span id="year">2026</span> Amrut Hanamapure. All rights reserved.</small></footer>
+  <script src="project-details.js" defer></script>
+</body>
+</html>

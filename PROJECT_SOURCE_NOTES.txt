@@ -1,0 +1,25 @@
+PROJECT SOURCE AND VALIDATION NOTES
+
+1) BMS: bms_firmware.c is a STM32Cube HAL reference implementation prepared for this portfolio. It is not the original source from the internship and is not verified on physical hardware. It measures total pack/bus voltage via INA219, current and DS18B20 temperature; it does not measure each cell independently or balance cells. The example assumes a 0.1-ohm INA219 shunt, 320 mV PGA range and 3.0 A demonstration threshold. Confirm your own module, shunt, current limit, pin mapping and protection hardware. OLED display rendering is not included.
+
+2) Portable Oscilloscope: oscilloscopeCode.txt is incomplete in this archive. It references helper routines and tables that are not defined in the file and uses the external fix_fft library. Keep it labelled as a source excerpt until the full sketch and library setup are available. Never connect mains or unknown high voltage to an Arduino input.
+
+3) AgriGuard: Agriculture.txt implements local sensor reads, OLED display, motor output and buzzer/LED alarms. It does not contain Wi-Fi/cloud publishing. The code defines a laser/security digital input; the résumé/project description also refers to PIR monitoring. Check the installed sensor before wiring.
+
+4) Component Tester: Tester.txt has basic resistor, diode and capacitor routines. Capacitor polling now has a timeout to prevent an infinite loop, and the RC time-constant estimate uses C(µF) = t(ms) / R(kΩ) at the approximately 63.2% charge point. The transistor routine is explicitly a placeholder, not an actual NPN/PNP detector. Measurement accuracy depends on the actual reference-resistor network and calibration.
+
+5) LED patterns: LED_Pattern.txt contains ten pattern routines for LEDs on digital pins 2 through 11, including a centre-out effect and a seeded random blink. Use a current-limiting resistor for every LED.
+
+6) Market Dashboard: marketDetails.html documents the features already described in index.html; React source, package manifest and data-provider/API details were not included in the uploaded archive.
+
+Keep all existing file names and image names unchanged, including the existing spelling of cirtificate*.jpg.
+
+VALIDATION PERFORMED
+
+- HTML files: checked for complete page structure, duplicate IDs, missing local files and broken in-page anchors.
+- CSS: parsed with no stylesheet or declaration syntax errors. The original theme variables and main section order are unchanged.
+- JavaScript: script.js and project-details.js pass Node syntax checking.
+- Arduino sketches: Agriculture.txt, Tester.txt and LED_Pattern.txt pass C++ syntax checks against lightweight Arduino/library interface stubs. This is not a full Arduino IDE build or hardware test.
+- BMS reference C: passes a C syntax check against a lightweight STM32 HAL interface stub. This is not a full STM32CubeIDE build or hardware test.
+- oscilloscopeCode.txt remains an incomplete source excerpt because required helper routines, lookup tables and the external fix_fft library setup are absent from this repository.
+- A full browser/device visual test and all physical hardware tests remain to be performed in the intended target environment.

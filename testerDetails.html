@@ -1,68 +1,37 @@
-<h3>All-in-One Electronic Component Tester</h3>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffaf6">
+  <title>All-in-One Electronic Component Tester | Amrut Hanamapure</title>
+  <meta name="description" content="Details of the Arduino-based electronic component tester prototype.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#detail-main">Skip to project details</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html#home" aria-label="Amrut Hanamapure home"><span class="brand-mark">AH</span><span>AMRUT<span class="brand-dot">.</span></span></a>
+      <nav class="main-nav" aria-label="Project navigation"><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects" class="active">Projects</a><a href="index.html#contact">Contact</a></nav>
+      <div class="nav-actions"><a class="nav-resume" href="Amrut.GET.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-pdf"></i><span>Resume</span></a><button id="themeBtn" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme"><i class="fa-regular fa-moon"></i></button></div>
+    </div>
+  </header>
+  <main id="detail-main" class="detail-page">
+    <div class="detail-topbar"><a class="detail-back" href="index.html#projects"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to all projects</a><span class="eyebrow">ELECTRONICS · TEST EQUIPMENT</span></div>
 
-<p>
-This project is a compact and low-cost electronic component tester built
-using an Arduino microcontroller. It is designed to quickly identify and
-measure common electronic components such as resistors, capacitors, diodes,
-transistors and also perform continuity checking.
-</p>
+    <section class="detail-hero"><div><p class="eyebrow">COMPONENT IDENTIFICATION · BASIC TESTING</p><h1>All-in-One Electronic <span>Component Tester</span></h1><p>An Arduino-based prototype intended to make common electronic-component checks easier using ADC measurements and OLED output. The project description covers resistors, capacitors, diodes and transistors; the source file currently demonstrates basic resistor, diode and capacitor checks, with a placeholder transistor screen.</p><div class="skill-tags"><span>Arduino</span><span>Embedded C / C++</span><span>ADC</span><span>OLED</span><span>Resistor</span><span>Diode</span><span>Capacitor</span></div></div><div class="detail-photo"><img src="Tester.jpg" alt="Arduino all-in-one electronic component tester" loading="lazy" decoding="async"></div></section>
+    <section class="detail-section"><h2>Project overview</h2><p>The prototype applies simple test conditions to a component connected at the test terminals, reads the analogue response and presents a result on a 128 × 64 OLED display. The archived program cycles through resistor, diode, capacitor and transistor-labelled test screens.</p><div class="detail-grid"><div class="detail-tile"><strong><i class="fa-solid fa-resistor"></i> Resistance</strong><span>Uses an ADC reading and a known reference resistor in a voltage-divider measurement.</span></div><div class="detail-tile"><strong><i class="fa-solid fa-lightbulb"></i> Diode</strong><span>Shows a voltage-derived forward-drop estimate for the connected diode/LED test condition.</span></div><div class="detail-tile"><strong><i class="fa-solid fa-battery-half"></i> Capacitance</strong><span>Estimates charge time against an ADC threshold. A timeout has been added to avoid waiting forever when no capacitor is connected.</span></div><div class="detail-tile"><strong><i class="fa-solid fa-microchip"></i> Transistor</strong><span>The current archived sketch only shows a transistor prompt; automatic NPN/PNP identification and pinout detection are not implemented in that file.</span></div></div></section>
+    <section class="detail-section"><h2>Main components</h2><ul><li>Arduino Nano / Uno</li><li>0.96-inch SSD1306 OLED display</li><li>Reference resistors and test network</li><li>Test terminals and connecting wires</li><li>Power supply</li></ul><h3>Implementation note</h3><div class="detail-note">The uploaded <strong>Tester.txt</strong> is a basic prototype sketch. It does not contain the full circuit design or complete transistor/continuity test implementation. Measurement accuracy depends on the actual resistor network, test-point wiring, ADC reference and calibration.</div><div class="detail-actions"><a class="button button-primary" href="Tester.txt" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"></i> View source sketch</a><a class="button button-secondary" href="Tester.txt" download><i class="fa-solid fa-download"></i> Download sketch</a></div></section>
 
-<p>
-The tester automatically detects the type of component connected to the test
-terminals and displays the result on a small OLED display. This removes the
-need for multiple separate measuring instruments and makes circuit testing
-faster and easier.
-</p>
-
-<h4>Working Principle</h4>
-<ul>
-  <li>The unknown component is connected to the test pins</li>
-  <li>Arduino applies different test voltages and currents</li>
-  <li>Voltage and current responses are measured using ADC</li>
-  <li>Based on the electrical behaviour, the component type is identified</li>
-  <li>Measured values are calculated and shown on the OLED display</li>
-</ul>
-
-<h4>Functions Supported</h4>
-<ul>
-  <li>Resistance measurement (Ohms)</li>
-  <li>Capacitance measurement (pF to µF range)</li>
-  <li>Diode testing and forward voltage drop display</li>
-  <li>NPN and PNP transistor identification and pinout</li>
-  <li>Continuity checking with buzzer indication</li>
-</ul>
-
-<h4>Main Components Used</h4>
-<ul>
-  <li>Arduino Nano / Arduino Uno</li>
-  <li>0.96" OLED display (I2C)</li>
-  <li>Precision resistors for measurement network</li>
-  <li>Push buttons for test control</li>
-  <li>Buzzer for continuity alert</li>
-  <li>Test sockets / probes</li>
-</ul>
-
-<h4>Features</h4>
-<ul>
-  <li>Automatic component recognition</li>
-  <li>Fast and accurate measurements</li>
-  <li>Portable and battery powered</li>
-  <li>Simple user interface with single button operation</li>
-  <li>Useful for troubleshooting and lab work</li>
-</ul>
-
-<h4>Applications</h4>
-<ul>
-  <li>Electronics lab experiments</li>
-  <li>Repair and maintenance of circuits</li>
-  <li>Component sorting and identification</li>
-  <li>Educational learning tool for students</li>
-</ul>
-
-<h4>Future Improvements</h4>
-<ul>
-  <li>Inductor and ESR measurement</li>
-  <li>Graphical waveform display</li>
-  <li>Rechargeable battery with charging circuit</li>
-  <li>Compact custom PCB enclosure</li>
-</ul>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="index.html#home"><span class="brand-mark">AH</span><span>AMRUT<span class="brand-dot">.</span></span></a><p>Designed and developed by Amrut Hanamapure.</p><a href="#top" class="back-top">Back to top <i class="fa-solid fa-arrow-up"></i></a></div><small>© <span id="year">2026</span> Amrut Hanamapure. All rights reserved.</small></footer>
+  <script src="project-details.js" defer></script>
+</body>
+</html>

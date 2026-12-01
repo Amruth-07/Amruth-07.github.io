@@ -12,6 +12,17 @@ Adafruit_SSD1306 oled(SCREEN_WIDTH,SCREEN_HEIGHT,&Wire,OLED_RESET);
 #define TP2 3
 #define TP3 4
 
+// Example calibration values. Match these to the actual test circuit.
+#define RESISTOR_REFERENCE_OHMS 1000.0f
+#define CAP_CHARGE_RESISTOR_KOHM 1.0f
+#define CAP_TEST_TIMEOUT_MS 2500UL
+
+// Explicit prototypes keep this sketch valid as a standard C++ translation unit.
+void testResistor();
+void testDiode();
+void testCapacitor();
+void testTransistor();
+
 void setup(){
 pinMode(TP1,INPUT);
 pinMode(TP2,INPUT);
@@ -47,7 +58,7 @@ pinMode(TP2,INPUT);
 digitalWrite(TP1,HIGH);
 int v=analogRead(A0);
 if(v>10){
-float r=(1023.0/v-1.0)*1000.0;
+float r=(1023.0/v-1.0)*RESISTOR_REFERENCE_OHMS;
 oled.clearDisplay();
 oled.setCursor(0,0);
 oled.print("Resistor");
@@ -83,31 +94,44 @@ void testCapacitor(){
 pinMode(TP1,OUTPUT);
 pinMode(TP2,INPUT);
 digitalWrite(TP1,LOW);
-delay(50);
+delay(50); // Discharge the capacitor before timing the charge cycle.
 digitalWrite(TP1,HIGH);
 unsigned long t=millis();
-while(analogRead(A0)<648);
+while(analogRead(A0)<648 && (millis()-t)<CAP_TEST_TIMEOUT_MS){
+  delay(1);
+}
 unsigned long dt=millis()-t;
-if(dt>5){
-float c=dt*1000.0;
-oled.clearDisplay();
-oled.setCursor(0,0);
-oled.print("Capacitor");
-oled.setCursor(0,20);
-oled.print(c);
-oled.print(" uF");
-oled.display();
-delay(2000);
+if(dt>=CAP_TEST_TIMEOUT_MS){
+  oled.clearDisplay();
+  oled.setCursor(0,0);
+  oled.print("Capacitor");
+  oled.setCursor(0,20);
+  oled.print("No response");
+  oled.display();
+  delay(1500);
+}else if(dt>5){
+  // At the 63.2% charge point, t(ms) = R(kOhm) * C(uF).
+  // Recalibrate CAP_CHARGE_RESISTOR_KOHM for the actual measurement circuit.
+  float c=dt/CAP_CHARGE_RESISTOR_KOHM;
+  oled.clearDisplay();
+  oled.setCursor(0,0);
+  oled.print("Capacitor");
+  oled.setCursor(0,20);
+  oled.print(c,1);
+  oled.print(" uF");
+  oled.display();
+  delay(2000);
 }
 pinMode(TP1,INPUT);
 }
 
 void testTransistor(){
+// The archived prototype does not yet implement NPN/PNP detection or pinout analysis.
 oled.clearDisplay();
 oled.setCursor(0,0);
 oled.print("Transistor");
 oled.setCursor(0,20);
-oled.print("NPN / PNP");
+oled.print("Test pending");
 oled.display();
-delay(2000);
+delay(1500);
 }

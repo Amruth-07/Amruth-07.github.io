@@ -1,8 +1,45 @@
+/*
+ * Li-ion Battery Management System (reference firmware)
+ * Controller : STM32F103C8T6
+ * Language   : Embedded C / STM32Cube HAL
+ *
+ * This is a configurable learning/reference implementation for a 5S Li-ion
+ * pack using an INA219 voltage/current monitor and a DS18B20 temperature
+ * sensor. It demonstrates pack-level monitoring and latched cutoff logic.
+ *
+ * IMPORTANT:
+ * - It is NOT a safety-certified BMS and must never be the only protection
+ *   used on a lithium battery pack.
+ * - This code measures total pack voltage; it does not measure each cell
+ *   individually and does not perform cell balancing.
+ * - Verify all limits from the exact cell datasheet and pack design.
+ * - This example uses a 0.1 ohm shunt and 320 mV PGA range; that gives
+ *   an approximate 3.2 A shunt-voltage measurement ceiling. The 3.0 A
+ *   demonstration threshold is intentionally below that ceiling.
+ * - Verify INA219 shunt value, bus-voltage rating, current direction and
+ *   calibration against your actual module before using the measurements.
+ * - The MCU pin controls a suitable external driver/enable input. Do not
+ *   connect a battery load or a MOSFET power gate directly without a proper
+ *   driver and a correctly designed power path.
+ *
+ * CubeMX setup assumed by this example:
+ *   I2C1      : PB6=SCL, PB7=SDA, 100 or 400 kHz
+ *   DS18B20   : PA8, GPIO output open-drain, external 4.7k pull-up to 3.3V
+ *   BMS_ENABLE: PB0, GPIO output, LOW at reset = power path disabled
+ *   BUZZER    : PB1, GPIO output to a suitable buzzer driver
+ *   INA219    : I2C address 0x40 (A0/A1 address pins at default setting)
+ *
+ * Add this file's functions to an STM32CubeIDE project. The generated
+ * main.h, I2C initialisation, clock setup and GPIO setup are required.
+ * Configure the GPIO labels below in CubeMX to match your own wiring.
+ */
+
 #include "main.h"
 #include <stdbool.h>
 #include <stdint.h>
 #include <stddef.h>
 #include <math.h>
+
 extern I2C_HandleTypeDef hi2c1;
 extern void SystemClock_Config(void);
 extern void MX_GPIO_Init(void);

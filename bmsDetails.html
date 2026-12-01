@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffaf6">
+  <title>Li-ion Battery Management System | Amrut Hanamapure</title>
+  <meta name="description" content="Details of a 5S Li-ion Battery Management System project using STM32F103C8T6, voltage/current/temperature monitoring and protection logic.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#detail-main">Skip to project details</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html#home" aria-label="Amrut Hanamapure home"><span class="brand-mark">AH</span><span>AMRUT<span class="brand-dot">.</span></span></a>
+      <nav class="main-nav" aria-label="Project navigation"><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects" class="active">Projects</a><a href="index.html#contact">Contact</a></nav>
+      <div class="nav-actions"><a class="nav-resume" href="Amrut.GET.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-pdf"></i><span>Resume</span></a><button id="themeBtn" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme"><i class="fa-regular fa-moon"></i></button></div>
+    </div>
+  </header>
+  <main id="detail-main" class="detail-page">
+    <div class="detail-topbar"><a class="detail-back" href="index.html#projects"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to all projects</a><span class="eyebrow">EMBEDDED SYSTEMS · INTERNSHIP PROJECT</span></div>
+
+    <section class="detail-hero">
+      <div>
+        <p class="eyebrow">BATTERY MONITORING &amp; PROTECTION</p>
+        <h1>Li-ion Battery <span>Management System</span></h1>
+        <p>A 5S Li-ion Battery Management System project developed as part of the Embedded Systems internship at VisionAstraa EV Academy. The project used an STM32F103C8T6 controller and focused on monitoring battery-pack conditions, hardware debugging and protection logic.</p>
+        <div class="skill-tags"><span>STM32F103C8T6</span><span>Embedded C</span><span>5S Li-ion</span><span>INA219</span><span>DS18B20</span><span>OLED</span><span>Buzzer</span><span>MOSFET switching</span></div>
+        <div class="detail-actions"><a class="button button-primary" href="bms_firmware.c" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"></i> View reference firmware</a><a class="button button-secondary" href="bms_firmware.c" download><i class="fa-solid fa-download"></i> Download C file</a></div>
+      </div>
+      <div class="detail-photo"><img src="BMS.jpg" alt="Li-ion Battery Management System project prototype" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="detail-section">
+      <h2>Project overview</h2>
+      <p>The project objective was to monitor battery-pack voltage, current and temperature and respond to abnormal conditions using protection logic. The internship work included building the 5S BMS as a team, monitoring battery parameters, debugging pack hardware and developing embedded firmware.</p>
+      <div class="detail-grid">
+        <div class="detail-tile"><strong><i class="fa-solid fa-bullseye"></i> Objective</strong><span>Monitor battery operating conditions and apply protective actions when configured limits are exceeded.</span></div>
+        <div class="detail-tile"><strong><i class="fa-solid fa-microchip"></i> Controller</strong><span>STM32F103C8T6 microcontroller programmed in Embedded C.</span></div>
+        <div class="detail-tile"><strong><i class="fa-solid fa-gauge-high"></i> Measurements</strong><span>Voltage and current monitoring, temperature sensing and ADC-based measurement work.</span></div>
+        <div class="detail-tile"><strong><i class="fa-solid fa-shield-halved"></i> Protection</strong><span>Over-voltage, under-voltage, over-current and over-temperature protection logic.</span></div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>Hardware and interfaces</h2>
+      <table class="detail-table"><tbody>
+        <tr><th>STM32F103C8T6</th><td>Main controller for measurements, monitoring and protection decisions.</td></tr>
+        <tr><th>5S Li-ion battery pack</th><td>Five cells connected in series for the prototype battery pack.</td></tr>
+        <tr><th>INA219</th><td>I²C interface used for current and bus-voltage monitoring.</td></tr>
+        <tr><th>DS18B20</th><td>1-Wire digital temperature sensor for temperature monitoring.</td></tr>
+        <tr><th>OLED display</th><td>Display interface intended for showing battery readings and system status; display-specific code depends on the exact library and wiring.</td></tr>
+        <tr><th>MOSFET / driver stage</th><td>External switching stage used with suitable gate-drive and protection circuitry. An MCU GPIO must not drive a battery power path directly.</td></tr>
+        <tr><th>Buzzer</th><td>Audible alert output for fault indication.</td></tr>
+      </tbody></table>
+    </section>
+
+    <section class="detail-section">
+      <h2>System workflow</h2>
+      <div class="detail-flow" aria-label="BMS operation sequence">
+        <div class="detail-flow-step"><b>1 · Measure</b><small>Acquire voltage, current and temperature values.</small></div>
+        <div class="detail-flow-step"><b>2 · Validate</b><small>Check sensor communication and measurement values.</small></div>
+        <div class="detail-flow-step"><b>3 · Protect</b><small>Apply configured over/under-voltage, current and temperature checks.</small></div>
+        <div class="detail-flow-step"><b>4 · Alert</b><small>Indicate a fault and disable the configured driver-enable path.</small></div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>Firmware and implementation notes</h2>
+      <ul>
+        <li>STM32Cube HAL example for GPIO control, I²C communication, system timing and sensor access.</li>
+        <li>INA219 register access for bus voltage and signed current readings.</li>
+        <li>DS18B20 1-Wire communication for temperature readings.</li>
+        <li>Latched fault state to keep the external enable output disabled after a detected fault.</li>
+        <li>The example source does not include OLED rendering code or a cell-balancing routine.</li>
+      </ul>
+      <h3>Important technical scope</h3>
+      <div class="detail-note">The included <strong>bms_firmware.c</strong> is a reference implementation prepared for this portfolio, not a verified copy of the original internship firmware. It reads total pack/bus voltage through the INA219 and does not independently measure all five cell voltages or balance cells. Thresholds and the INA219 shunt calibration are examples only. It is not safety-certified and must not be used as the only protection for a live lithium battery pack. A real 5S pack requires appropriate per-cell monitoring/protection, a fuse, a correctly rated power path and hardware validation.</div>
+    </section>
+
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="index.html#home"><span class="brand-mark">AH</span><span>AMRUT<span class="brand-dot">.</span></span></a><p>Designed and developed by Amrut Hanamapure.</p><a href="#top" class="back-top">Back to top <i class="fa-solid fa-arrow-up"></i></a></div><small>© <span id="year">2026</span> Amrut Hanamapure. All rights reserved.</small></footer>
+  <script src="project-details.js" defer></script>
+</body>
+</html>

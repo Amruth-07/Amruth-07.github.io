@@ -2,7 +2,21 @@
 int leds[] = {2,3,4,5,6,7,8,9,10,11};
 int totalLEDs = 10;
 
+// Explicit prototypes for Arduino IDE and standard C++ compiler compatibility.
+void runningLeftToRight();
+void runningRightToLeft();
+void allBlink();
+void alternateBlink();
+void fillAndClear();
+void bounceEffect();
+void waveEffect();
+void randomBlink();
+void pairBlink();
+void spiralEffect();
+void clearAll();
+
 void setup() {
+  randomSeed(analogRead(A0));
   for(int i = 0; i < totalLEDs; i++) {
     pinMode(leds[i], OUTPUT);
     digitalWrite(leds[i], LOW);
@@ -136,17 +150,17 @@ void pairBlink() {
 
 // Pattern 10: Spiral Effect (Center Out)
 void spiralEffect() {
-  int left = 0;
-  int right = totalLEDs - 1;
+  int left = (totalLEDs / 2) - 1;
+  int right = totalLEDs / 2;
 
-  while(left <= right) {
+  while (left >= 0 && right < totalLEDs) {
     digitalWrite(leds[left], HIGH);
     digitalWrite(leds[right], HIGH);
     delay(200);
     digitalWrite(leds[left], LOW);
     digitalWrite(leds[right], LOW);
-    left++;
-    right--;
+    left--;
+    right++;
   }
 }
 

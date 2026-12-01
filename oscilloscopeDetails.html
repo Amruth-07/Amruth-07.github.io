@@ -1,67 +1,38 @@
-<h3>Portable Oscilloscope using Arduino and OLED</h3>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffaf6">
+  <title>Portable Oscilloscope using Arduino and OLED | Amrut Hanamapure</title>
+  <meta name="description" content="Details of the portable Arduino OLED oscilloscope project.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#detail-main">Skip to project details</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html#home" aria-label="Amrut Hanamapure home"><span class="brand-mark">AH</span><span>AMRUT<span class="brand-dot">.</span></span></a>
+      <nav class="main-nav" aria-label="Project navigation"><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects" class="active">Projects</a><a href="index.html#contact">Contact</a></nav>
+      <div class="nav-actions"><a class="nav-resume" href="Amrut.GET.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-pdf"></i><span>Resume</span></a><button id="themeBtn" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme"><i class="fa-regular fa-moon"></i></button></div>
+    </div>
+  </header>
+  <main id="detail-main" class="detail-page">
+    <div class="detail-topbar"><a class="detail-back" href="index.html#projects"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to all projects</a><span class="eyebrow">ELECTRONICS · INSTRUMENTATION</span></div>
 
-<p>
-This project is a small, low-cost portable oscilloscope that can visualize
-electrical signals as waveforms in real time. Instead of using a bulky
-laboratory oscilloscope, it uses an Arduino microcontroller and a tiny OLED
-display to observe signal shapes.
-</p>
+    <section class="detail-hero"><div><p class="eyebrow">SIGNAL VISUALISATION · INSTRUMENTATION</p><h1>Portable Oscilloscope <span>using Arduino</span></h1><p>A low-cost portable oscilloscope prototype using an Arduino microcontroller and an SSD1306 OLED display to visualise basic electrical waveforms. The project uses ADC sampling and a plotted waveform buffer to show signal behaviour on a compact display.</p><div class="skill-tags"><span>Arduino Nano / Uno</span><span>ADC Sampling</span><span>SSD1306 OLED</span><span>Embedded C / C++</span><span>Signal Analysis</span><span>FFT Library</span></div></div><div class="detail-photo"><img src="portable.jpg" alt="Portable Arduino oscilloscope with OLED display" loading="lazy" decoding="async"></div></section>
+    <section class="detail-section"><h2>Project overview</h2><p>The input signal is sampled by the Arduino ADC, scaled to fit the OLED display height and plotted as a waveform. The documented project scope includes sine, square and triangle waveforms, adjustable time and voltage scaling, basic triggering and an optional FFT mode.</p><div class="detail-grid"><div class="detail-tile"><strong><i class="fa-solid fa-wave-square"></i> Waveform display</strong><span>Visualise sampled signal values as a trace on the OLED screen.</span></div><div class="detail-tile"><strong><i class="fa-solid fa-clock"></i> Time scale</strong><span>Sampling intervals and display range are controlled through the sketch's range settings.</span></div><div class="detail-tile"><strong><i class="fa-solid fa-arrows-left-right-to-line"></i> Voltage scale</strong><span>Input scaling and attenuation are used to represent signal levels within the display range.</span></div><div class="detail-tile"><strong><i class="fa-solid fa-chart-area"></i> Analysis</strong><span>The supplied code excerpt contains FFT-related definitions and a call path for FFT plotting.</span></div></div></section>
+    <section class="detail-section"><h2>Main components</h2><ul><li>Arduino Nano / Uno (as applicable to the build)</li><li>0.96-inch SSD1306 OLED display</li><li>Input attenuation / resistor network for low-voltage signal sensing</li><li>Control switches and connecting wires</li><li>USB or battery power source</li></ul><h3>Important input-safety note</h3><div class="detail-note">This is an educational low-voltage prototype, not a substitute for a rated laboratory oscilloscope. Never connect mains voltage or an unknown high-voltage signal directly to an Arduino input. Use a properly designed, rated and isolated input stage.</div></section>
+    <section class="detail-section"><h2>Source-code status</h2><p>The repository includes <strong>oscilloscopeCode.txt</strong>. The uploaded file is an excerpt: it references helper routines, tables and variables that are not defined within the file, and it depends on the external <strong>fix_fft</strong> library. It is useful as a record of the project implementation but is not a complete stand-alone Arduino sketch in its current archived form.</p><div class="detail-actions"><a class="button button-primary" href="oscilloscopeCode.txt" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"></i> View source excerpt</a><a class="button button-secondary" href="oscilloscopeCode.txt" download><i class="fa-solid fa-download"></i> Download text file</a></div></section>
 
-<p>
-The input analog voltage is sampled by the Arduino, converted into digital
-values, and then plotted as a moving waveform on the OLED screen. This makes
-it possible to “see” signals like sine waves, square waves, and triangle
-waves during experiments and testing.
-</p>
-
-<h4>Working Principle</h4>
-<ul>
-  <li>Analog signal is applied to the Arduino ADC input pin</li>
-  <li>Arduino samples the signal at high speed</li>
-  <li>Sampled values are scaled to fit the OLED screen height</li>
-  <li>Points are drawn continuously to form a live waveform</li>
-  <li>Buffer updates create scrolling real-time display</li>
-</ul>
-
-<h4>Main Components Used</h4>
-<ul>
-  <li>Arduino Nano / Uno</li>
-  <li>0.96" OLED display (SSD1306)</li>
-  <li>Resistor voltage divider for input protection</li>
-  <li>Push buttons for control (optional)</li>
-  <li>Battery or USB power supply</li>
-  <li>Connecting wires and small PCB</li>
-</ul>
-
-<h4>Functions Implemented</h4>
-<ul>
-  <li>Real-time waveform visualization</li>
-  <li>Adjustable time/division (sampling speed)</li>
-  <li>Adjustable voltage scaling</li>
-  <li>Basic triggering for stable display</li>
-  <li>FFT mode for simple frequency analysis (optional)</li>
-</ul>
-
-<h4>Features</h4>
-<ul>
-  <li>Compact and fully portable design</li>
-  <li>Very low cost compared to lab oscilloscopes</li>
-  <li>Good for learning and basic signal testing</li>
-  <li>Can display sine, square, triangle and noisy signals</li>
-</ul>
-
-<h4>Applications</h4>
-<ul>
-  <li>Electronics lab experiments</li>
-  <li>Debugging Arduino sensor signals</li>
-  <li>Learning about waveforms and frequency</li>
-  <li>Quick field testing of low-voltage signals</li>
-</ul>
-
-<h4>Future Improvements</h4>
-<ul>
-  <li>Add rotary encoder for smooth control</li>
-  <li>Increase sampling rate using optimized ADC</li>
-  <li>Add signal storage and freeze function</li>
-  <li>Design custom PCB enclosure for handheld use</li>
-</ul>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="index.html#home"><span class="brand-mark">AH</span><span>AMRUT<span class="brand-dot">.</span></span></a><p>Designed and developed by Amrut Hanamapure.</p><a href="#top" class="back-top">Back to top <i class="fa-solid fa-arrow-up"></i></a></div><small>© <span id="year">2026</span> Amrut Hanamapure. All rights reserved.</small></footer>
+  <script src="project-details.js" defer></script>
+</body>
+</html>

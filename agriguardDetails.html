@@ -1,71 +1,38 @@
-<h3>AgriGuard – Smart IoT Farming & Security System</h3>
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fffaf6">
+  <title>AgriGuard – Smart IoT Farming & Security System | Amrut Hanamapure</title>
+  <meta name="description" content="Details of the AgriGuard smart agriculture and field-security prototype.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#detail-main">Skip to project details</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html#home" aria-label="Amrut Hanamapure home"><span class="brand-mark">AH</span><span>AMRUT<span class="brand-dot">.</span></span></a>
+      <nav class="main-nav" aria-label="Project navigation"><a href="index.html#about">About</a><a href="index.html#skills">Skills</a><a href="index.html#projects" class="active">Projects</a><a href="index.html#contact">Contact</a></nav>
+      <div class="nav-actions"><a class="nav-resume" href="Amrut.GET.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-regular fa-file-pdf"></i><span>Resume</span></a><button id="themeBtn" class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme"><i class="fa-regular fa-moon"></i></button></div>
+    </div>
+  </header>
+  <main id="detail-main" class="detail-page">
+    <div class="detail-topbar"><a class="detail-back" href="index.html#projects"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to all projects</a><span class="eyebrow">IOT · SMART AGRICULTURE</span></div>
 
-<p>
-AgriGuard is an all-in-one smart agriculture system designed to automate
-irrigation and provide field security using sensors and an Arduino-based
-controller. It continuously monitors soil moisture, fire risk, and human
-intrusion to protect crops and reduce manual work.
-</p>
+    <section class="detail-hero"><div><p class="eyebrow">SMART AGRICULTURE · FIELD SECURITY</p><h1>AgriGuard – Smart IoT <span>Farming &amp; Security</span></h1><p>AgriGuard is an Arduino/ESP8266-oriented smart agriculture prototype combining soil monitoring, automated irrigation and field-safety inputs. The project description includes remote IoT monitoring; the uploaded sketch demonstrates local sensing, OLED status, pump/motor control and alarm outputs.</p><div class="skill-tags"><span>ESP8266</span><span>Arduino IDE</span><span>DHT11</span><span>Soil Moisture</span><span>Fire Sensor</span><span>Laser / Security Input</span><span>OLED</span><span>Automation</span></div></div><div class="detail-photo"><img src="smart.jpg" alt="AgriGuard smart farming and security project" loading="lazy" decoding="async"></div></section>
+    <section class="detail-section"><h2>Project overview</h2><p>The prototype monitors environmental and soil conditions and can switch the irrigation motor when the soil reading crosses a configured threshold. Fire and security inputs drive a buzzer and LED warning. Sensor readings and alert states are presented on an SSD1306 OLED display.</p><div class="detail-grid"><div class="detail-tile"><strong><i class="fa-solid fa-seedling"></i> Irrigation</strong><span>Soil moisture input controls the motor/pump output according to the configured threshold.</span></div><div class="detail-tile"><strong><i class="fa-solid fa-temperature-half"></i> Environment</strong><span>DHT11 provides temperature and humidity values for local display.</span></div><div class="detail-tile"><strong><i class="fa-solid fa-fire"></i> Fire alert</strong><span>Fire-sensor input contributes to the buzzer and LED alarm state.</span></div><div class="detail-tile"><strong><i class="fa-solid fa-shield-halved"></i> Field security</strong><span>The uploaded sketch defines a laser/security digital input; the project description also refers to PIR-based intrusion sensing.</span></div></div></section>
+    <section class="detail-section"><h2>Main components</h2><ul><li>ESP8266 development board</li><li>Soil-moisture sensor</li><li>DHT11 temperature and humidity sensor</li><li>Fire sensor and laser/security input</li><li>SSD1306 OLED display with I²C</li><li>Motor/pump driver, buzzer, LED and power supply</li></ul><h3>Working sequence</h3><ol><li>Initialise the OLED and DHT11 sensor.</li><li>Read soil, temperature, humidity, fire and security inputs.</li><li>Switch the motor output when the soil reading exceeds the configured dry-soil threshold.</li><li>Activate warning outputs when a fire or security input is detected.</li><li>Show the current readings and alert states on the OLED.</li></ol></section>
+    <section class="detail-section"><h2>Source-code note</h2><p>The repository contains <strong>Agriculture.txt</strong>. That sketch uses DHT11, soil, fire and laser input definitions and local OLED/motor/alarm control. It does not contain Wi-Fi connection, cloud API or remote-dashboard publishing code. The portfolio project description refers to ESP8266 IoT monitoring, but the uploaded source file does not include that network layer.</p><div class="detail-actions"><a class="button button-primary" href="Agriculture.txt" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-code"></i> View source sketch</a><a class="button button-secondary" href="Agriculture.txt" download><i class="fa-solid fa-download"></i> Download sketch</a></div></section>
 
-<p>
-The system automatically waters plants only when the soil becomes dry,
-detects fire or high temperature conditions, and triggers alerts when
-unauthorized movement is sensed near the protected area. All data is
-displayed locally on an OLED screen and can also be sent online for remote
-monitoring.
-</p>
-
-<h4>Working Principle</h4>
-<ul>
-  <li>Soil moisture sensor checks the water content in soil</li>
-  <li>If soil is dry, Arduino turns ON the water pump automatically</li>
-  <li>Flame/temperature sensor detects fire or abnormal heat</li>
-  <li>PIR sensor detects human or animal movement (intrusion)</li>
-  <li>OLED display shows live status of all sensors</li>
-  <li>IoT module sends data to the internet for remote viewing</li>
-</ul>
-
-<h4>Main Components Used</h4>
-<ul>
-  <li>Arduino (Uno/Nano)</li>
-  <li>Soil moisture sensor</li>
-  <li>Flame or temperature sensor</li>
-  <li>PIR motion sensor</li>
-  <li>Relay module and water pump</li>
-  <li>OLED display</li>
-  <li>ESP8266 / WiFi IoT module</li>
-  <li>Power supply and connecting wires</li>
-</ul>
-
-<h4>Functions Implemented</h4>
-<ul>
-  <li>Automatic irrigation control</li>
-  <li>Fire detection and warning</li>
-  <li>Intrusion/security detection</li>
-  <li>Real-time sensor monitoring on OLED</li>
-  <li>Online IoT based remote monitoring</li>
-</ul>
-
-<h4>Features</h4>
-<ul>
-  <li>Saves water by watering only when needed</li>
-  <li>Improves crop safety with fire and intrusion alerts</li>
-  <li>Reduces manual monitoring effort</li>
-  <li>Low-cost and suitable for small farms and gardens</li>
-</ul>
-
-<h4>Applications</h4>
-<ul>
-  <li>Smart irrigation for agriculture fields</li>
-  <li>Home gardens and greenhouses</li>
-  <li>Farm security and boundary monitoring</li>
-  <li>IoT based remote farming systems</li>
-</ul>
-
-<h4>Future Improvements</h4>
-<ul>
-  <li>Add mobile app notifications</li>
-  <li>Integrate solar power for outdoor use</li>
-  <li>Add weather prediction based control</li>
-  <li>Use GSM module for SMS alerts without internet</li>
-  </ul>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><a class="brand footer-brand" href="index.html#home"><span class="brand-mark">AH</span><span>AMRUT<span class="brand-dot">.</span></span></a><p>Designed and developed by Amrut Hanamapure.</p><a href="#top" class="back-top">Back to top <i class="fa-solid fa-arrow-up"></i></a></div><small>© <span id="year">2026</span> Amrut Hanamapure. All rights reserved.</small></footer>
+  <script src="project-details.js" defer></script>
+</body>
+</html>
