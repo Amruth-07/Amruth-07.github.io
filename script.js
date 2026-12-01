@@ -1,7 +1,4 @@
-/* =====================================================
-   AMRUT HANAMAPURE — PROFESSIONAL PORTFOLIO
-   Main JavaScript
-===================================================== */
+
 
 (() => {
   "use strict";
@@ -10,10 +7,6 @@
   const themeBtn = document.getElementById("themeBtn");
   const prefersReducedMotion =
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* =====================================================
-     UTILITY
-  ===================================================== */
 
   const $ = (id) => document.getElementById(id);
 
@@ -32,9 +25,6 @@
   const random = (max) =>
     Math.floor(Math.random() * max);
 
-  /* =====================================================
-     THEME
-  ===================================================== */
 
   function applyTheme(theme) {
     root.dataset.theme = theme;
@@ -87,10 +77,6 @@
         : "dark"
     );
   });
-
-  /* =====================================================
-     TYPING EFFECT
-  ===================================================== */
 
   const typed = $("typed");
 
@@ -154,10 +140,6 @@
     setTimeout(typeLoop, 1500);
   }
 
-  /* =====================================================
-     SCROLL REVEAL
-  ===================================================== */
-
   const revealItems =
     document.querySelectorAll(".reveal");
 
@@ -199,11 +181,6 @@
       );
     });
   }
-
-  /* =====================================================
-     HERO COUNTERS
-  ===================================================== */
-
   const stats =
     document.querySelector(
       ".hero-stats"
@@ -277,11 +254,6 @@
 
     observer.observe(stats);
   }
-
-  /* =====================================================
-     SCROLL PROGRESS
-  ===================================================== */
-
   const progressBar =
     $("progressBar");
 
@@ -325,11 +297,6 @@
   );
 
   updateProgress();
-
-  /* =====================================================
-     NAVIGATION
-  ===================================================== */
-
   const navLinks = [
     ...document.querySelectorAll(
       ".main-nav a"
@@ -402,10 +369,6 @@
         )
     );
   }
-
-  /* =====================================================
-     CONTACT FORM
-  ===================================================== */
 
   const form =
     $("contact-form");
@@ -557,9 +520,6 @@ ${data.get(
     );
   }
 
-  /* =====================================================
-     FOOTER YEAR
-  ===================================================== */
 
   const year =
     $("year");
@@ -570,12 +530,6 @@ ${data.get(
         .getFullYear();
   }
 })();
-
-
-/* =====================================================
-   MINI GAMES
-===================================================== */
-
 (() => {
   "use strict";
 
@@ -616,6 +570,11 @@ ${data.get(
   let resetReactionGame = () => {};
   let suspendSimonGame = () => {};
   let pauseBugHuntGame = () => {};
+  let suspendLogicGame = () => {};
+  let suspendMemoryGame = () => {};
+  let suspendTicTacToeGame = () => {};
+  let resumeTicTacToeGame = () => {};
+  let suspendBinaryGame = () => {};
 
   /* =====================================================
      SNAKE GAME — fixed-step movement with smooth rendering
@@ -1198,6 +1157,18 @@ ${data.get(
       answerLogic(1)
   );
 
+  suspendLogicGame = () => {
+    if (!logicActive) return;
+    if (logicQuestionTimer !== null) {
+      clearTimeout(logicQuestionTimer);
+      logicQuestionTimer = null;
+    }
+    logicActive = false;
+    logicAnswered = true;
+    $("lgStart").textContent = "Restart";
+    lgMsg.textContent = "Quiz paused when you left. Press Restart to begin again.";
+  };
+
   /* =====================================================
      MEMORY GAME
   ===================================================== */
@@ -1400,6 +1371,19 @@ ${data.get(
     }
   }
 
+  suspendMemoryGame = () => {
+    if (memoryFlipTimer === null) return;
+    clearTimeout(memoryFlipTimer);
+    memoryFlipTimer = null;
+    if (firstCard) firstCard.classList.remove("up");
+    memoryGrid?.querySelectorAll(".mc.up:not(.done)").forEach((card) => {
+      card.classList.remove("up");
+    });
+    firstCard = null;
+    memoryLocked = false;
+    $("mMsg").textContent = "Turn cancelled after leaving the game. Continue matching the pairs.";
+  };
+
   $("mReset")?.addEventListener(
     "click",
     initMemory
@@ -1564,6 +1548,7 @@ ${data.get(
     let gameOver =
       false;
     let cpuThinking = false;
+    let cpuMovePending = false;
     let cpuTimer = null;
 
     let wins =
@@ -1770,19 +1755,28 @@ ${data.get(
         return;
       }
 
+      cpuMovePending = true;
+      scheduleCpuMove();
+    }
+
+    function scheduleCpuMove() {
+      if (!cpuMovePending || gameOver || cpuTimer !== null) return;
       cpuThinking = true;
       $("tMsg").textContent = "Computer thinking…";
       cpuTimer = setTimeout(() => {
+        cpuTimer = null;
         cpuThinking = false;
+        if (gameOver || !cpuMovePending) return;
+        cpuMovePending = false;
         cpuMove();
-        win = winner(board);
+        const cpuWin = winner(board);
 
-        if (win) {
+        if (cpuWin) {
           losses++;
           $("tL").textContent = losses;
           gameOver = true;
           $("tMsg").textContent = "CPU wins this round.";
-          renderTic(win);
+          renderTic(cpuWin);
           return;
         }
 
@@ -1802,6 +1796,7 @@ ${data.get(
       clearTimeout(cpuTimer);
       cpuTimer = null;
       cpuThinking = false;
+      cpuMovePending = false;
       board = Array(9).fill(null);
       gameOver = false;
 
@@ -1812,6 +1807,21 @@ ${data.get(
         null
       );
     }
+
+    suspendTicTacToeGame = () => {
+      if (cpuTimer !== null) {
+        clearTimeout(cpuTimer);
+        cpuTimer = null;
+        cpuThinking = false;
+        if (cpuMovePending && !gameOver) {
+          $("tMsg").textContent = "Computer turn paused while this game is inactive.";
+        }
+      }
+    };
+
+    resumeTicTacToeGame = () => {
+      if (cpuMovePending && !gameOver) scheduleCpuMove();
+    };
 
     for (
       let i = 0;
@@ -2232,6 +2242,7 @@ ${data.get(
     "click",
     () => {
       clearTimeout(binaryQuestionTimer);
+      binaryQuestionTimer = null;
       binaryAnswered = true;
       binaryRound =
         1;
@@ -2254,6 +2265,18 @@ ${data.get(
       askBinary();
     }
   );
+
+  suspendBinaryGame = () => {
+    if (!binaryActive) return;
+    if (binaryQuestionTimer !== null) {
+      clearTimeout(binaryQuestionTimer);
+      binaryQuestionTimer = null;
+    }
+    binaryActive = false;
+    binaryAnswered = true;
+    $("bStart").textContent = "Restart";
+    $("bMsg").textContent = "Quiz paused when you left. Press Restart to begin again.";
+  };
 
   /* =====================================================
      BUG HUNT
@@ -2427,6 +2450,11 @@ ${data.get(
             if (destination !== "react") resetReactionGame();
             if (destination !== "simon") suspendSimonGame();
             if (destination !== "bug") pauseBugHuntGame();
+            if (destination !== "logic") suspendLogicGame();
+            if (destination !== "memory") suspendMemoryGame();
+            if (destination !== "ttt") suspendTicTacToeGame();
+            if (destination !== "bin") suspendBinaryGame();
+            if (destination === "ttt") resumeTicTacToeGame();
 
             document
               .querySelectorAll(
@@ -2476,6 +2504,12 @@ ${data.get(
       resetReactionGame();
       suspendSimonGame();
       pauseBugHuntGame();
+      suspendLogicGame();
+      suspendMemoryGame();
+      suspendTicTacToeGame();
+      suspendBinaryGame();
+    } else if (document.querySelector('.tab.on[data-g="ttt"]')) {
+      resumeTicTacToeGame();
     }
   });
 
